@@ -1,0 +1,386 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #f7f5ef;
+  --color-paper: #ffffff;
+  --color-charcoal: #202522;
+  --color-graphite: #545b57;
+  --color-line: #d9d5c9;
+  --color-royal: #263b9b;
+  --color-royal-deep: #18256b;
+  --color-gold: #e5b900;
+  --color-gold-deep: #6f5900;
+  --color-purple: #7770ae;
+  --color-purple-deep: #4f4789;
+  --color-sage: #dce9e3;
+
+  --font-display: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --section: clamp(5rem, 11vw, 11rem);
+  --nav-height: 5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1760px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .t-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3.05rem, min(9.4vw, 17svh), 11.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.65rem, 7.2vw, 7.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .t-h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .t-lede {
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    line-height: 1.38;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 2px;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+  }
+  .btn-gold:hover {
+    background: var(--color-ivory);
+  }
+
+  .btn-outline {
+    border: 1.5px solid currentColor;
+  }
+  .btn-outline:hover {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    border-color: var(--color-ivory);
+  }
+
+  .btn-royal {
+    background: var(--color-royal);
+    color: var(--color-ivory);
+  }
+  .btn-royal:hover {
+    background: var(--color-royal-deep);
+  }
+
+  /* The dome-shaped window taken from the crest. Used wherever a picture is a threshold. */
+  .arch {
+    border-radius: 50vw 50vw 0 0;
+    overflow: hidden;
+  }
+
+  /* Keeps descenders inside SplitText's line masks. */
+  .split-line-mask {
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
+
+  /* Five dimensions */
+  .dim-list {
+    container-type: inline-size;
+  }
+
+  .dim-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.55s var(--ease-gentle),
+      visibility 0s 0.55s;
+  }
+
+  .dim-panel[data-active='true'] .dim-body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.55s var(--ease-gentle),
+      visibility 0s;
+  }
+
+  .dim-chevron {
+    transition: transform 0.4s var(--ease-gentle);
+  }
+  .dim-panel[data-active='true'] .dim-chevron {
+    transform: rotate(180deg);
+  }
+
+  .dim-emblem path,
+  .dim-emblem circle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .dim-panel[data-active='true'] .dim-emblem path,
+  .dim-panel[data-active='true'] .dim-emblem circle {
+    animation: emblem-draw 1.2s var(--ease-gentle) both;
+  }
+
+  /* Each dimension opens its picture in its own way. */
+  .dim-media {
+    transition: clip-path 0.9s var(--ease-gentle) 0.08s;
+  }
+  .dim-panel[data-key='knowledge'] .dim-media {
+    clip-path: inset(0% 50% 0% 50%);
+  }
+  .dim-panel[data-key='faith'] .dim-media {
+    clip-path: inset(100% 0% 0% 0% round 50% 50% 0 0 / 34% 34% 0 0);
+  }
+  .dim-panel[data-key='strength'] .dim-media {
+    clip-path: inset(0% 100% 0% 0%);
+  }
+  .dim-panel[data-key='creativity'] .dim-media {
+    clip-path: circle(0% at 50% 55%);
+  }
+  .dim-panel[data-key='achievement'] .dim-media {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+
+  .dim-panel[data-active='true'][data-key='knowledge'] .dim-media,
+  .dim-panel[data-active='true'][data-key='strength'] .dim-media,
+  .dim-panel[data-active='true'][data-key='achievement'] .dim-media {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+  .dim-panel[data-active='true'][data-key='faith'] .dim-media {
+    clip-path: inset(0% 0% 0% 0% round 50% 50% 0 0 / 34% 34% 0 0);
+  }
+  .dim-panel[data-active='true'][data-key='creativity'] .dim-media {
+    clip-path: circle(90% at 50% 55%);
+  }
+
+  @media (min-width: 1024px) {
+    .dim-panel {
+      flex: 1 1 0;
+      min-width: 0;
+      transition: flex-grow 0.75s var(--ease-gentle);
+    }
+    .dim-panel[data-active='true'] {
+      flex-grow: 6;
+    }
+    .dim-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      transition: opacity 0.3s;
+    }
+    .dim-panel[data-active='true'] .dim-label {
+      opacity: 0;
+    }
+    .dim-panel[data-active='true'] .dim-toggle {
+      pointer-events: none;
+    }
+    .dim-body {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 59cqw;
+      display: block;
+      opacity: 0;
+      transition:
+        opacity 0.3s,
+        visibility 0s 0.3s;
+    }
+    .dim-panel[data-active='true'] .dim-body {
+      opacity: 1;
+      transition:
+        opacity 0.45s 0.2s,
+        visibility 0s;
+    }
+  }
+
+  /* Gallery: justified rows. Each tile grows in proportion to its picture ratio,
+     so a row always fills the width at one shared height. */
+  .gallery-grid {
+    --row: 46vw;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .gallery-grid::after {
+    content: '';
+    flex-grow: 100000;
+  }
+  .gallery-tile {
+    /* Scaled up because a line whose factors sum below 1 would not fill. */
+    flex: calc(var(--ratio) * 100) 1 calc(var(--row) * var(--ratio));
+    aspect-ratio: var(--ratio);
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    .gallery-grid {
+      --row: 30vw;
+      gap: 0.75rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .gallery-grid {
+      --row: min(23vw, 26rem);
+    }
+  }
+
+  .gallery-caption {
+    transition:
+      opacity 0.35s,
+      transform 0.5s var(--ease-gentle);
+  }
+
+  @media (hover: hover) {
+    .gallery-caption {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    .gallery-tile:hover .gallery-caption,
+    .gallery-tile:focus-visible .gallery-caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .film-strip {
+    scrollbar-width: none;
+  }
+  .film-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .touch-only {
+    display: none;
+  }
+  @media (hover: none) {
+    .touch-only {
+      display: block;
+    }
+  }
+
+  /* Native dialog used for video playback */
+  .video-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ivory);
+    max-width: none;
+    max-height: none;
+  }
+  .video-dialog::backdrop {
+    background: rgb(24 37 107 / 0.94);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--color-paper);
+    color: var(--color-charcoal);
+    border: 1.5px solid var(--color-graphite);
+    border-radius: 2px;
+  }
+  .field:focus-visible {
+    outline-color: var(--color-royal);
+    outline-offset: 1px;
+  }
+  .field[aria-invalid='true'] {
+    border-color: #a32020;
+  }
+}
+
+@keyframes emblem-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
